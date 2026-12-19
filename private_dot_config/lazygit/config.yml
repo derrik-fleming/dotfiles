@@ -1,71 +1,113 @@
+# Lazygit selects the palette from the terminal background.
+gui:
+  darkTheme:
+    activeBorderColor: ["#9ccfd8", bold]
+    inactiveBorderColor: ["#6e6a86"]
+    searchingActiveBorderColor: ["#f6c177", bold]
+    optionsTextColor: ["#3e8fb0"]
+    selectedLineBgColor: ["#44415a"]
+    inactiveViewSelectedLineBgColor: ["#2a273f"]
+    cherryPickedCommitBgColor: ["#2a273f"]
+    cherryPickedCommitFgColor: ["#c4a7e7"]
+    markedBaseCommitBgColor: ["#2a273f"]
+    markedBaseCommitFgColor: ["#f6c177"]
+    unstagedChangesColor: ["#eb6f92"]
+    defaultFgColor: ["#e0def4"]
+  lightTheme:
+    activeBorderColor: ["#56949f", bold]
+    inactiveBorderColor: ["#9893a5"]
+    searchingActiveBorderColor: ["#ea9d34", bold]
+    optionsTextColor: ["#286983"]
+    selectedLineBgColor: ["#dfdad9"]
+    inactiveViewSelectedLineBgColor: ["#f2e9e1"]
+    cherryPickedCommitBgColor: ["#f2e9e1"]
+    cherryPickedCommitFgColor: ["#907aa9"]
+    markedBaseCommitBgColor: ["#f2e9e1"]
+    markedBaseCommitFgColor: ["#ea9d34"]
+    unstagedChangesColor: ["#b4637a"]
+    defaultFgColor: ["#575279"]
 customCommands:
-- command: 'git commit --message ''{{.Form.Type}}{{ if .Form.Scope }}({{ .Form.Scope
-    }}){{ end }}{{.Form.Breaking}}: {{.Form.Message}}{{ if .Form.Body }}
+  - command:
+      "git commit --message '{{.Form.Type}}{{ if .Form.Scope }}({{ .Form.Scope
+      }}){{ end }}{{.Form.Breaking}}: {{.Form.Message}}{{ if .Form.Body }}
 
-    {{ .Form.Body }}{{ end }}'''
-  context: files
-  description: Create a new conventional commit
-  key: C
-  loadingText: Creating conventional commit...
-  prompts:
-  - key: Type
-    options:
-    - description: A bug fix. Correlates with PATCH in SemVer
-      name: fix
-      value: fix
-    - description: A new feature. Correlates with MINOR in SemVer
-      name: feat
-      value: feat
-    - description: Documentation only changes
-      name: docs
-      value: docs
-    - description: Changes that do not affect the meaning of the code
-      name: style
-      value: style
-    - description: A code change that neither fixes a bug nor adds a feature
-      name: refactor
-      value: refactor
-    - description: A code change that improves performance
-      name: perf
-      value: perf
-    - description: Adding missing tests or correcting existing tests
-      name: test
-      value: test
-    - description: Changes that affect the build system or external dependencies
-      name: build
-      value: build
-    - description: Changes to CI configuration files and scripts
-      name: ci
-      value: ci
-    - description: Other changes that don't modify src or test files
-      name: chore
-      value: chore
-    - description: Reverts a previous commit
-      name: revert
-      value: revert
-    title: Select the type of change you are committing
-    type: menu
-  - initialValue: ''
-    key: Scope
-    title: What is the scope of this change? (optional)
-    type: input
-  - initialValue: ''
-    key: Message
-    title: Write a short and imperative summary of the code changes
-    type: input
-  - initialValue: ''
-    key: Body
-    title: Provide a longer description of the change (optional)
-    type: input
-  - key: Breaking
-    options:
-    - name: 'no'
-      value: ''
-    - name: 'yes'
-      value: '!'
-    title: Is this a BREAKING CHANGE? Correlates with MAJOR in SemVer
-    type: menu
-  - body: Are you sure you want to commit?
-    key: Confirm
-    title: Commit
-    type: confirm
+      {{ .Form.Body }}{{ end }}'"
+    context: files
+    description: Create a new conventional commit
+    key: C
+    loadingText: Creating conventional commit...
+    prompts:
+      - key: Type
+        options:
+          - description: A bug fix. Correlates with PATCH in SemVer
+            name: fix
+            value: fix
+          - description: A new feature. Correlates with MINOR in SemVer
+            name: feat
+            value: feat
+          - description: Documentation only changes
+            name: docs
+            value: docs
+          - description: Changes that do not affect the meaning of the code
+            name: style
+            value: style
+          - description: A code change that neither fixes a bug nor adds a feature
+            name: refactor
+            value: refactor
+          - description: A code change that improves performance
+            name: perf
+            value: perf
+          - description: Adding missing tests or correcting existing tests
+            name: test
+            value: test
+          - description: Changes that affect the build system or external dependencies
+            name: build
+            value: build
+          - description: Changes to CI configuration files and scripts
+            name: ci
+            value: ci
+          - description: Other changes that don't modify src or test files
+            name: chore
+            value: chore
+          - description: Reverts a previous commit
+            name: revert
+            value: revert
+        title: Select the type of change you are committing
+        type: menu
+      - initialValue: ""
+        key: Scope
+        title: What is the scope of this change? (optional)
+        type: input
+      - initialValue: ""
+        key: Message
+        title: Write a short and imperative summary of the code changes
+        type: input
+      - initialValue: ""
+        key: Body
+        title: Provide a longer description of the change (optional)
+        type: input
+      - key: Breaking
+        options:
+          - name: "no"
+            value: ""
+          - name: "yes"
+            value: "!"
+        title: Is this a BREAKING CHANGE? Correlates with MAJOR in SemVer
+        type: menu
+      - body: Are you sure you want to commit?
+        key: Confirm
+        title: Commit
+        type: confirm
+git:
+  overrideGpg: true
+  diffRenderers:
+    - name: Hunk
+      colorArg: never
+      # Hunk emits plain patches in a pipe; delta supplies the pane colors.
+      command: >-
+        hunk pager --line-numbers | delta --paging=never --line-numbers --{{colorScheme}}
+        --true-color=always --width={{width}}
+        {{if eq .colorScheme "light"}}--minus-style='#b4637a' --plus-style='#286983'
+        --minus-emph-style='bold #b4637a' --plus-emph-style='bold #286983'
+        {{else}}--minus-style='#eb6f92' --plus-style='#9ccfd8'
+        --minus-emph-style='bold #eb6f92' --plus-emph-style='bold #9ccfd8'{{end}}

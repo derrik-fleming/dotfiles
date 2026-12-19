@@ -1,0 +1,17 @@
+#!/bin/sh
+{{- if and (eq .chezmoi.os "darwin") (eq (dig "profile" "server" .) "workstation") }}
+# Re-select the wallpaper when its contents change.
+# {{ include "Pictures/Wallpapers/Point.heic" | sha256sum }}
+exec /usr/bin/osascript -l JavaScript <<'JS'
+ObjC.import('AppKit');
+const image = $.NSURL.fileURLWithPath($.NSHomeDirectory().stringByAppendingPathComponent('Pictures/Wallpapers/Point.heic'));
+const screens = $.NSScreen.screens.js;
+if (!screens.length) throw Error('Apply from a logged-in desktop session.');
+for (const screen of screens) {
+  const error = Ref();
+  if (!$.NSWorkspace.sharedWorkspace.setDesktopImageURLForScreenOptionsError(image, screen, $({}), error)) {
+    throw Error(ObjC.unwrap(error[0].localizedDescription));
+  }
+}
+JS
+{{- end }}

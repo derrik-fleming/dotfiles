@@ -1,5 +1,12 @@
 {
   "servers": {
+    "typescript": {
+      "command": ["typescript-language-server", "--stdio"],
+      "extensions": [
+        ".ts", ".tsx", ".mts", ".cts",
+        ".js", ".jsx", ".mjs", ".cjs"
+      ]
+    },
     "dart": {
       "command": [
         "dart",

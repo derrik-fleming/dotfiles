@@ -1,0 +1,58 @@
+#!/bin/sh
+# Keep Pi's legacy default directory as a compatibility view of XDG locations.
+# This script owns only the links; Pi remains free to update runtime data.
+set -eu
+
+home={{ .chezmoi.homeDir | quote }}
+config_home=${XDG_CONFIG_HOME:-"$home/.config"}
+cache_home=${XDG_CACHE_HOME:-"$home/.cache"}
+state_home=${XDG_STATE_HOME:-"$home/.local/state"}
+legacy="$home/.pi/agent"
+stamp=$(date +%Y%m%d%H%M%S)
+
+ensure_link() {
+    legacy_path=$1
+    target_path=$2
+
+    mkdir -p "$(dirname "$target_path")" "$(dirname "$legacy_path")"
+    if [ -L "$legacy_path" ] && [ "$(readlink "$legacy_path")" = "$target_path" ]; then
+        return
+    fi
+    if [ -e "$legacy_path" ] || [ -L "$legacy_path" ]; then
+        # A real legacy path takes precedence: preserve it by moving it to its
+        # XDG home. An existing XDG entry is retained as a timestamped backup.
+        if [ -e "$target_path" ] || [ -L "$target_path" ]; then
+            mv "$target_path" "$target_path.chezmoi-backup-$stamp"
+            printf '%s\n' "Backed up existing Pi data: $target_path.chezmoi-backup-$stamp" >&2
+        fi
+        mv "$legacy_path" "$target_path"
+    fi
+    ln -s "$target_path" "$legacy_path"
+}
+
+# User-editable resources belong in XDG config.
+ensure_link "$legacy/agents" "$config_home/pi/agent/agents"
+ensure_link "$legacy/prompts" "$config_home/pi/agent/prompts"
+ensure_link "$legacy/APPEND_SYSTEM.md" "$config_home/pi/agent/APPEND_SYSTEM.md"
+ensure_link "$legacy/extensions/ollama-classifier.ts" "$config_home/pi/agent/extensions/ollama-classifier.ts"
+ensure_link "$legacy/project-extensions/provider-allowlist.ts" "$config_home/pi/agent/project-extensions/provider-allowlist.ts"
+ensure_link "$legacy/extensions/pi-permission-system/config.json" "$config_home/pi/agent/extensions/pi-permission-system/config.json"
+ensure_link "$legacy/models.json" "$config_home/pi/models.json"
+ensure_link "$legacy/pi-lsp.json" "$config_home/pi/pi-lsp.json"
+ensure_link "$legacy/settings.json" "$config_home/pi/settings.json"
+ensure_link "$legacy/mcp.json" "$config_home/pi/agent/mcp.json"
+ensure_link "$legacy/tools.json" "$config_home/pi/agent/tools.json"
+ensure_link "$legacy/keybindings.json" "$config_home/pi/agent/keybindings.json"
+
+# Caches can be safely discarded and regenerated.
+ensure_link "$legacy/mcp-cache.json" "$cache_home/pi/agent/mcp-cache.json"
+ensure_link "$legacy/mcp-npx-cache.json" "$cache_home/pi/agent/mcp-npx-cache.json"
+ensure_link "$legacy/models-store.json" "$cache_home/pi/agent/models-store.json"
+
+# Mutable history, credentials, package installs, and extension logs are state.
+ensure_link "$legacy/auth.json" "$state_home/pi/auth.json"
+ensure_link "$legacy/mcp-onboarding.json" "$state_home/pi/mcp-onboarding.json"
+ensure_link "$legacy/missions" "$state_home/pi/missions"
+ensure_link "$legacy/npm" "$state_home/pi/npm"
+ensure_link "$legacy/sessions" "$state_home/pi/sessions"
+ensure_link "$legacy/extensions/pi-permission-system/logs" "$state_home/pi/extensions/pi-permission-system/logs"

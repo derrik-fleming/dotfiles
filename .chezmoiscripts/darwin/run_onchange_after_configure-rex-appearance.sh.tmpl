@@ -1,0 +1,19 @@
+#!/bin/bash
+{{- if eq .chezmoi.os "darwin" }}
+set -euo pipefail
+
+# Re-import when the managed palette changes.
+# {{ include "private_dot_config/rex/rose-pine-dawn.ghostty" | sha256sum }}
+if ! command -v rex >/dev/null 2>&1; then
+  echo "Rex is not installed; import ~/.config/rex/rose-pine-dawn.ghostty when available." >&2
+  exit 0
+fi
+# Client actions require the Rex app to be running; do not launch or restart it.
+if ! rex --autostart=false do client.theme.import \
+  path="${XDG_CONFIG_HOME:-$HOME/.config}/rex/rose-pine-dawn.ghostty"; then
+  echo "Open Rex and rerun this script to configure its light theme." >&2
+  exit 0
+fi
+rex --autostart=false do client.setting.interface.appearance.scheme value=auto
+rex --autostart=false do client.setting.terminal.selection.copy_on_select value=true
+{{- end }}

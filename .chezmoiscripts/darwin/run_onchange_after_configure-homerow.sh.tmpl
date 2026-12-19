@@ -1,0 +1,20 @@
+#!/bin/bash
+{{- if eq .chezmoi.os "darwin" }}
+set -euo pipefail
+
+domain=com.superultra.Homerow
+
+# Click mode: left Control + Option + Shift + Command. Keep the legacy binding in sync.
+defaults write "$domain" KeyboardShortcuts_clickMode -string '{"carbonKeyCode":59,"carbonModifiers":6912,"mouseButtonNumbers":[],"modifierKeyCodes":[59,55,58,56]}'
+defaults write "$domain" non-search-shortcut -string '⌃⌥⇧⌘'
+defaults write "$domain" search-shortcut -string ''
+defaults write "$domain" scroll-keys -string 'mnei'
+
+defaults write "$domain" enable-hyper-key -bool false
+defaults write "$domain" auto-switch-input-source-id -string 'com.apple.keylayout.US'
+defaults write "$domain" auto-activate-mission-control -bool false
+defaults write "$domain" use-search-predicate -bool true
+defaults write "$domain" label-corner-radius -float 3.0
+defaults write "$domain" launch-at-login -bool true
+defaults write "$domain" SUEnableAutomaticChecks -bool true
+{{- end }}

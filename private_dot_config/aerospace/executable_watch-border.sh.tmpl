@@ -1,0 +1,16 @@
+#!/bin/sh
+# Reuse the macOS appearance notification stream used by Neovim.
+/usr/bin/osascript -l JavaScript <<'JS' | while IFS= read -r appearance; do
+{{ include "private_dot_config/nvim/scripts/appearance.js" }}
+JS
+  case "$appearance" in
+    dark) color=c4a7e7 ;;
+    light) color=286983 ;;
+    *) continue ;;
+  esac
+  config="$HOME/.config/aerospace/aerospace.toml"
+  setting="focused-window-border-color = '0xff$color'"
+  if [ -f "$config" ] && ! grep -Fqx "$setting" "$config"; then
+    /usr/bin/sed -i '' "s/^focused-window-border-color = .*/$setting/" "$config"
+  fi
+done

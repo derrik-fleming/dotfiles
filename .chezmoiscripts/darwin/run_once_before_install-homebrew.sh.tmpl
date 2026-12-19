@@ -38,6 +38,9 @@ else
     fi
 fi
 
+# Trust Tinycast before Homebrew loads its third-party tap.
+brew trust --tap abue-ammar/tinycast
+
 # Install packages from Brewfile if it exists
 BREWFILE_PATH="$HOME/.config/homebrew/Brewfile"
 if [[ -f "$BREWFILE_PATH" ]]; then

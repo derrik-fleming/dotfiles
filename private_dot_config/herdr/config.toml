@@ -3,7 +3,7 @@
 
 # Show first-run notification setup on startup.
 # Missing also shows onboarding; set false after you've chosen.
-# onboarding = true
+onboarding = false
 
 [theme]
 # Built-in themes: catppuccin, terminal, tokyo-night, dracula, nord,
@@ -62,7 +62,7 @@ name = "rose-pine"
 # alt+..., cmd/super, and punctuation-with-modifiers may depend on your terminal/tmux setup.
 # prefix = "ctrl+b"
 
-prefix = "ctrl+g"
+prefix = "ctrl+b"
 
 # General
 help = "prefix+?"
@@ -71,23 +71,37 @@ detach = "prefix+q"
 reload_config = "prefix+shift+r"
 workspace_picker = "prefix+w"
 goto = "prefix+g"
+open_notification_target = "prefix+o"
+
+# Agents
+previous_agent = "prefix+shift+a"
+next_agent = "prefix+a"
+focus_agent = "prefix+ctrl+1..9"
 
 # Workspaces
 new_workspace = "prefix+shift+n"
 new_worktree = "prefix+shift+g"
+open_worktree = "prefix+ctrl+o"
+previous_workspace = "prefix+up"
+next_workspace = "prefix+down"
+switch_workspace = "prefix+shift+1..9"
 rename_workspace = "prefix+shift+w"
 close_workspace = "prefix+shift+d"
 
 # Tabs
 new_tab = "prefix+t"
 rename_tab = "prefix+shift+t"
-previous_tab = "prefix+p"
-next_tab = "prefix+n"
+previous_tab = "prefix+["
+next_tab = "prefix+]"
+move_tab_previous = "prefix+ctrl+["
+move_tab_next = "prefix+ctrl+]"
 switch_tab = "prefix+1..9"
 close_tab = "prefix+shift+x"
 
 # Panes
 rename_pane = "prefix+shift+p"
+copy_mode = "prefix+c"
+edit_scrollback = "prefix+shift+e"
 
 # Colemak-DH physical equivalents of QWERTY h/j/k/l:
 # m = left, n = down, e = up, i = right
@@ -95,6 +109,16 @@ focus_pane_left = "prefix+m"
 focus_pane_down = "prefix+n"
 focus_pane_up = "prefix+e"
 focus_pane_right = "prefix+i"
+
+swap_pane_left = "prefix+alt+m"
+swap_pane_down = "prefix+alt+n"
+swap_pane_up = "prefix+alt+e"
+swap_pane_right = "prefix+alt+i"
+
+resize_pane_left = "prefix+ctrl+m"
+resize_pane_down = "prefix+ctrl+n"
+resize_pane_up = "prefix+ctrl+e"
+resize_pane_right = "prefix+ctrl+i"
 
 cycle_pane_next = "prefix+tab"
 cycle_pane_previous = "prefix+shift+tab"
@@ -110,6 +134,10 @@ toggle_sidebar = "prefix+b"
 # Navigate mode uses the same physical directions.
 navigate_workspace_up = "up"
 navigate_workspace_down = "down"
+navigate_pane_left = "m"
+navigate_pane_down = "n"
+navigate_pane_up = "e"
+navigate_pane_right = "i"
 
 
 # Custom commands use the same binding syntax.
@@ -118,12 +146,21 @@ navigate_workspace_down = "down"
 # type = "popup" opens a session-modal terminal without changing the tab layout.
 # Popup width and height accept terminal cells or percentages such as "80%".
 # On Windows, command strings run through cmd.exe /d /c.
-# [[keys.command]]
-# key = "prefix+alt+g"
-# type = "popup"
-# command = "lazygit"
-# width = "80%"
-# height = "80%"
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+width = "95%"
+height = "95%"
+
+# Scratch shell: exit the shell to close the popup.
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = 'exec "${SHELL:-sh}"'
+description = "open scratch shell"
+width = "80%"
+height = "80%"
 
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
@@ -239,11 +276,11 @@ navigate_workspace_down = "down"
 # herdr = show in-app toasts
 # terminal = ask the outer terminal to show a desktop notification
 # system = ask the OS notification service directly
-# delivery = "off"
-# delay_seconds = 1
+delivery = "herdr"
+delay_seconds = 1
 
 [ui.toast.herdr]
-# position = "bottom-right"
+position = "bottom-right"
 
 [ui.toast.clipboard]
 # enabled = true
@@ -251,7 +288,7 @@ navigate_workspace_down = "down"
 
 # Play sounds when agents change state in background workspaces
 [ui.sound]
-# enabled = true
+enabled = true
 # Optional custom mp3 sound files. Relative paths are resolved from this config file's directory.
 # path = "sounds/notification.mp3"   # one mp3 file for all sound notifications
 # done_path = "sounds/done.mp3"      # overrides only finished notifications

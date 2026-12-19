@@ -1,0 +1,1 @@
+Render or apply dotfile changes with chezmoi commands from this repository; use dry-run mode before applying to home-directory targets.

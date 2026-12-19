@@ -1,6 +1,4 @@
-# GitHub-specific signing configuration. Set githubSigningKey in chezmoi data
-# (for example, ~/.ssh/id_ed25519.pub) when SSH commit signing is desired.
-{{- with (dig "githubSigningKey" "" .) }}
-[user]
-	signingkey = {{ . | quote }}
-{{- end }}
+# Resolve the GitHub signing public key from 1Password at signing time.
+# Keep user.signingkey unset so Git runs this command for each signature.
+[gpg "ssh"]
+	defaultKeyCommand = "sh -c \"printf key::; op item get id_ed25519 --vault Work --fields label=public_key\""

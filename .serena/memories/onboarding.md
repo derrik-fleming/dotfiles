@@ -1,0 +1,1 @@
+Serena onboarding completed 2026-08-28. Core project notes begin at `mem:core`.

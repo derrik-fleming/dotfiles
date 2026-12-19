@@ -1,0 +1,63 @@
+symbolPreset: nerd
+composer:
+  shape: box
+theme:
+  dark: dark-rose-pine
+setupVersion: 2
+defaultThinkingLevel: medium
+modelRoles:
+  default: headroom/gpt-5.6-terra
+  advisor: headroom/claude-sonnet-5
+task:
+  agentAdvisor:
+    reviewer: "off"
+    security-reviewer: "off"
+    scout: "off"
+    librarian: "off"
+    task: "off"
+    sonic: "off"
+  agentModelOverrides:
+    scout: spark/research-lab-local
+    librarian: spark/research-lab-local
+    reviewer: spark/research-lab-local
+    security-reviewer: headroom/gpt-5.6-terra
+    task: headroom/gpt-5.6-luna
+    sonic: headroom/gpt-5.6-luna
+
+tools:
+  approvalMode: yolo
+  approval:
+    bash: allow
+    eval: deny
+bash:
+  patterns:
+    - match: "git commit*"
+      approval: prompt
+    - match: "git push*"
+      approval: deny
+    - match: "git diff*"
+      approval: allow
+    - match: "git log*"
+      approval: allow
+    - match: "git status*"
+      approval: allow
+    - match: "git *"
+      approval: prompt
+
+advisor:
+  enabled: false
+debug:
+  enabled: false
+memory:
+  backend: off
+browser:
+  enabled: false
+computer:
+  enabled: false
+compaction:
+  enabled: true
+  thresholdPercent: 65
+  keepRecentTokens: 12000
+dev:
+  autoqaConsent: denied
+

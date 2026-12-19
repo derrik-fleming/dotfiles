@@ -6,9 +6,9 @@ Personal dotfiles managed with [chezmoi](https://chezmoi.io) for cross-platform 
 
 - **Cross-platform**: Works on macOS (Intel/Apple Silicon), Arch Linux, and Debian
 - **Platform-aware templates**: Darwin-only scripts and settings are excluded on Linux
-- **Machine-local identity data**: Git identity and signing-key paths live in chezmoi data
+- **Machine-local identity data**: Git identity lives in chezmoi data; GitHub's signing public key is fetched from 1Password at signing time
 - **Portable shell startup**: optional tools and Homebrew are discovered at runtime
-- **Modern shell setup**: zsh with starship, atuin, and productivity tools
+- **Modern shell setup**: zsh with Starship, or fish with fzf history search
 
 ## Quick Start
 
@@ -46,9 +46,26 @@ Edit `~/.config/chezmoi/chezmoi.toml` to customize:
     context = "work" # or "personal"
     # workstation enables 1Password-backed configuration; server does not.
     profile = "workstation"
-    # Optional path used for GitHub SSH commit signing.
-    githubSigningKey = "~/.ssh/id_ed25519.pub"
 ```
+
+### GitHub Commit Signing
+
+On trusted macOS workstations, Git signs commits through 1Password's
+`op-ssh-sign`. The global config selects settings by repository remote:
+
+- **GitHub (SSH or HTTPS)**: fetch the public key from the `public_key` field of
+  `Work/id_ed25519` in 1Password whenever signing is requested. No persistent
+  public-key file or `user.signingkey` setting is required.
+- **Azure DevOps**: disable commit signing rather than use the GitHub key.
+
+Enable 1Password CLI integration and authorize access to that item. Add the same
+public key to [GitHub SSH keys](https://github.com/settings/keys) with key type
+**Signing Key**; registering it only as an authentication key is not enough.
+GitHub registration is an account-level step and is not performed by chezmoi.
+Do not set `user.signingkey` globally: it takes precedence over the dynamic
+GitHub key lookup.
+
+See [SSH signing details](docs/SSH-SIGNING-WITHOUT-PERSISTENT-KEY-FILE.md).
 
 ### Trusted Workstations and Remote Hosts
 
@@ -89,10 +106,65 @@ profiles.
 - **SSH**: Platform-aware keychain settings
 - **Terminal**: starship, ghostty configurations
 - **Editor**: Complete Neovim setup with plugins
-- **Tools**: atuin (shell history), lazygit, gh (GitHub CLI)
+- **Tools**: fzf (Ctrl-R searches local fish history), lazygit, gh (GitHub CLI)
+
+### Rex: keyboard-driven scrollback
+
+Press **Ctrl+B, then /** to open the focused terminal's retained output in a
+floating, read-only Neovim viewer. The same `/` command is available in
+**Ctrl+B, then ?** help mode.
+
+- `/pattern`, then `n` / `N`: search and navigate matches.
+- `v` / `V`, then Vim motions: select characters or lines.
+- `y`: copy the selection to the system clipboard; `yy` copies a line.
+- `q`: close the viewer and return to the terminal.
+
+The viewer uses an isolated Neovim configuration, disables modelines, plugins,
+swap and history files, and deletes its private temporary snapshot on exit.
+It requires `rex`, `nvim`, and a Neovim clipboard provider (`pbcopy` on macOS).
+It captures only retained output from an existing pane, not closed sessions;
+while a full-screen TUI is running, only its current screen is available.
+
+### Pi: prompts and instructions
+
+Prompt templates live in `private_dot_config/pi/agent/prompts/` and deploy to
+`~/.config/pi/agent/prompts/`. The Pi link script
+(`.chezmoiscripts/run_after_link-pi-agent-xdg.sh.tmpl`) links that directory to
+`~/.pi/agent/prompts`, exposing `/debug`, `/implement`, `/resolve-conflicts`,
+and `/review`. It also links the managed `APPEND_SYSTEM.md` into `~/.pi/agent/`.
+Run `/reload` in Pi after applying changes.
+
+### Pi: Azure DevOps MCP
+
+Pi's MCP configuration is managed by
+`private_dot_config/pi/agent/mcp.json.tmpl`, deployed to
+`~/.config/pi/agent/mcp.json`. The compatibility link at
+`~/.pi/agent/mcp.json` lets Pi read it.
+
+The `ms-ado` server runs Microsoft's local
+[`@azure-devops/mcp`](https://github.com/microsoft/azure-devops-mcp) package
+through `npx` for the `gentex` organization. Node.js 20 or later is required.
+Tools use deferred discovery rather than being loaded into every prompt.
+
+Preview and apply just this configuration (applying replaces the live file,
+so reconcile any live-only servers first):
+
+```bash
+chezmoi diff ~/.config/pi/agent/mcp.json
+chezmoi apply ~/.config/pi/agent/mcp.json
+```
+
+In Pi, run `/reload`, inspect `ms-ado` with `/mcp`, then ask:
+"List Azure DevOps projects in gentex." The first Azure DevOps tool call opens
+a browser for Microsoft sign-in. Use an account with access to `gentex`.
+No PAT or other credentials belong in the chezmoi template.
+
+Microsoft recommends the hosted server, but it requires a custom Microsoft
+Entra app registration for clients such as Pi that aren't pre-registered.
+The local server avoids that extra setup.
 
 ### Platform-Specific
-- **macOS**: AeroSpace window manager and Homebrew bundle (Darwin-only)
+- **macOS**: Homebrew bundle and [Spaceman window manager](docs/SPACEMAN.md) (Apple silicon)
 - **Arch Linux**: native `pacman` package bootstrap; Homebrew is never installed
 - **Debian**: native `apt` package bootstrap; Homebrew is never installed
 
@@ -210,7 +282,7 @@ Check that tools are installed and paths are correct:
 echo $HOMEBREW_PREFIX
 
 # Check tool locations
-which starship atuin
+which starship fish fzf
 ```
 
 ### Permission Issues
@@ -223,7 +295,7 @@ chmod 700 ~/.ssh
 ## Dependencies
 
 ### Required Tools
-- **Shell**: zsh (default on macOS 10.15+)
+- **Shell**: On macOS workstations, `chezmoi apply` registers Homebrew fish in `/etc/shells` and selects it as the login shell once. Run from a terminal for the password prompts, then open a new window. To revert: `chsh -s /bin/zsh`.
 - **Package Manager**: Homebrew (macOS/Linux)
 - **Git**: For version control
 - **Neovim**: Text editor
@@ -231,8 +303,8 @@ chmod 700 ~/.ssh
 ### Optional Tools
 - **1Password CLI**: Secret management
 - **Starship**: Shell prompt
-- **Atuin**: Shell history sync
-- **AeroSpace**: macOS window manager
+- **fish + fzf**: Search local command history with Ctrl-R
+- **[Spaceman](docs/SPACEMAN.md)**: macOS window manager for Apple silicon
 - **Ghostty**: Terminal emulator
 
 ### Installation Script
@@ -242,7 +314,7 @@ chmod 700 ~/.ssh
 # Install common tools via Homebrew
 
 # Core tools
-brew install git neovim starship atuin
+brew install git neovim starship fish fzf
 
 # Terminal tools
 brew install bat lsd zoxide fzf direnv
@@ -252,7 +324,10 @@ brew install gh lazygit
 
 # macOS-specific
 if [[ "$(uname)" == "Darwin" ]]; then
-    brew install --cask aerospace ghostty
+    brew install --cask ghostty
+    if [[ "$(uname -m)" == "arm64" ]]; then
+        brew install --cask anomaly-spaceman
+    fi
 fi
 ```
 

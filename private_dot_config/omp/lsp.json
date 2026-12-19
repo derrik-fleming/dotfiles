@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "dartls": {
+      "initOptions": {
+        "closingLabels": true,
+        "flutterOutline": true,
+        "outline": true,
+        "onlyAnalyzeProjectsWithOpenFiles": true
+      }
+    }
+  }
+}

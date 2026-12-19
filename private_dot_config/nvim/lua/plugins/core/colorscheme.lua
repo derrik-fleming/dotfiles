@@ -4,6 +4,7 @@ return {
     lazy = false,
     priority = 1000,
     name = "rose-pine",
+    opts = { variant = "auto", dark_variant = "moon" },
   },
   {
     "folke/tokyonight.nvim",
@@ -55,7 +56,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "rose-pine-moon",
+      colorscheme = "rose-pine",
     },
   }
 }

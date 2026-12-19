@@ -1,0 +1,1 @@
+Encode target paths in source names: `private_dot_config` renders `~/.config`, and `dot_` renders a leading dot. Keep tool settings in their existing per-tool config files; use templates only where host-dependent paths or values are required.

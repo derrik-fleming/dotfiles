@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+  dark) dark=true ;;
+  light) dark=false ;;
+  ambient) exec /usr/bin/open -g -a DarkModeBuddy ;;
+  *) echo 'Usage: appearance dark|light|ambient' >&2; exit 2 ;;
+esac
+
+/usr/bin/pkill -TERM -x DarkModeBuddy || [ "$?" -eq 1 ]
+exec /usr/bin/osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $dark"

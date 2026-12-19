@@ -1,4 +1,7 @@
 {{- if eq .chezmoi.os "darwin" -}}
+config-version = 2
+persistent-workspaces = ["1", "2", "3", "4", "5", "b", "p", "s", "t", "z"]
+
 accordion-padding = 30
 after-login-command = []
 after-startup-command = []
@@ -11,18 +14,23 @@ exec-on-workspace-change = []
 on-focus-changed = []
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 start-at-login = true
+auto-reload-config = true
+focused-window-border = true
+focused-window-border-radius = 16
+focused-window-border-color = '0xff{{ if eq (output "/bin/sh" "-c" "/usr/bin/defaults read -g AppleInterfaceStyle 2>/dev/null || true" | trim) "Dark" }}c4a7e7{{ else }}286983{{ end }}'
 
 [workspace-to-monitor-force-assignment]
-1 = 1
-2 = 1
-3 = 1
-4 = 1
-5 = 1
-b = 3
-p = 3
-s = 3
-t = 2
-z = 3
+# First non-Samsung display (monitor 1 at desks without the ultrawide).
+1 = ['^(?!S34J55x$).+', '1']
+2 = ['^(?!S34J55x$).+', '1']
+3 = ['^(?!S34J55x$).+', '1']
+4 = ['^(?!S34J55x$).+', '1']
+5 = ['^(?!S34J55x$).+', '1']
+b = ['^S34J55x$', '3']
+p = ['^S34J55x$', '3']
+s = ['^S34J55x$', '3']
+t = ['^S34J55x$', '^(?!Built-in).+']
+z = ['^S34J55x$', '3']
 
 [gaps.inner]
 horizontal = 10
@@ -38,6 +46,9 @@ top = 10
 preset = "qwerty"
 
 [mode.main.binding]
+ctrl-alt-d = 'exec-and-forget "$HOME/.local/bin/appearance" dark'
+ctrl-alt-l = 'exec-and-forget "$HOME/.local/bin/appearance" light'
+ctrl-alt-a = 'exec-and-forget "$HOME/.local/bin/appearance" ambient'
 alt-1 = "workspace 1"
 alt-2 = "workspace 2"
 alt-3 = "workspace 3"
@@ -105,6 +116,13 @@ app-id = "com.apple.iphonesimulator"
 
 [[on-window-detected]]
 check-further-callbacks = false
+run = ["layout tiling", "move-node-to-workspace t"]
+
+[on-window-detected.if]
+app-id = "com.apple.dt.Devices"
+
+[[on-window-detected]]
+check-further-callbacks = false
 run = ["layout tiling"]
 
 [on-window-detected.if]
@@ -116,6 +134,13 @@ run = ["layout tiling", "move-node-to-workspace t"]
 
 [on-window-detected.if]
 app-id = "com.mitchellh.ghostty"
+
+[[on-window-detected]]
+check-further-callbacks = false
+run = ["layout tiling", "move-node-to-workspace t"]
+
+[on-window-detected.if]
+app-id = "com.superlogical.rex"
 
 [[on-window-detected]]
 check-further-callbacks = false

@@ -1,0 +1,1 @@
+Chezmoi templates are Go templates. OMP user configuration is YAML in `private_dot_config/omp/config.yml`; Pi language-server configuration is JSON in the target `~/.config/pi/pi-lsp.json`.

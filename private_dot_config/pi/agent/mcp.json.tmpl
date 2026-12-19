@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+{{- if eq .chezmoi.os "darwin" }}
+    "xcode": {
+      "command": "/usr/bin/xcrun",
+      "args": ["mcpbridge"],
+      "exposure": "deferred",
+      "description": "Apple-native Xcode tools for building, testing, debugging, and device/simulator UI interaction. Requires external-agent access in Xcode Intelligence settings."
+    },
+{{- end }}
+    "confluence": {
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "exposure": "deferred",
+      "description": "Atlassian's official MCP server for accessing Confluence Cloud; also offers Jira tools according to account permissions."
+    },
+    "dart": {
+      "command": "dart",
+      "args": ["mcp-server"],
+      "exposure": "deferred"
+    },
+    "ms-ado": {
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "gentex", "--authentication", "azcli"],
+      "exposure": "deferred",
+      "toolExposure": {
+        "core_list_project_teams": "deferred",
+        "core_list_projects": "deferred",
+        "core_get_identity_ids": "deferred",
+        "work": "deferred",
+        "pipelines_build": "deferred",
+        "pipelines_build_log": "deferred",
+        "pipelines_definition": "deferred",
+        "pipelines_run": "deferred",
+        "repo_repository": "deferred",
+        "repo_pull_request": "deferred",
+        "repo_pull_request_org": "deferred",
+        "repo_pull_request_thread": "deferred",
+        "repo_branch": "deferred",
+        "repo_file": "deferred",
+        "repo_search_commits": "deferred",
+        "wit_work_item": "deferred",
+        "wit_query": "deferred",
+        "wit_work_item_attachment": "deferred",
+        "wiki": "deferred",
+        "testplan": "deferred",
+        "testplan_show_test_results_from_build_id": "deferred",
+        "search_code": "deferred",
+        "search_wiki": "deferred",
+        "search_workitem": "deferred",
+        "advsec_get_alerts": "deferred",
+        "advsec_get_alert_details": "deferred",
+        "*": "hidden"
+      },
+      "description": "Read-only access to the gentex Azure DevOps organization: projects, work items, repositories, pull requests, pipelines, and wikis."
+    }
+  }
+}

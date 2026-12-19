@@ -1,0 +1,1 @@
+For a dotfile configuration change, validate the rendered target configuration and confirm the owning application recognizes the changed setting when a validation command is available.

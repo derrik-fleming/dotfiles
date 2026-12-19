@@ -1,0 +1,14 @@
+{{- if and (eq .chezmoi.os "darwin") (eq (dig "context" "personal" .) "work") (eq (dig "profile" "server" .) "workstation") -}}
+#!/bin/bash
+set -eu
+
+sdk_root="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+dhu="$sdk_root/extras/google/auto/desktop-head-unit"
+[ ! -x "$dhu" ] || exit 0
+
+sdkmanager --sdk_root="$sdk_root" --install 'extras;google;auto'
+if [ ! -x "$dhu" ]; then
+    echo "Android Auto installation did not produce $dhu" >&2
+    exit 1
+fi
+{{ end -}}

@@ -1,0 +1,26 @@
+{
+  "active": [
+    "bash",
+    "context7_query-docs",
+    "context7_resolve-library-id",
+    "edit",
+    "mcp__kagi",
+    "powershell",
+    "read"
+  ],
+  "inactive": [
+    "find",
+    "grep",
+    "ls",
+    "lsp_diagnostics",
+    "lsp_fix",
+    "mcp",
+    "mcpScript",
+    "plan_mode_complete",
+    "plan_mode_question",
+    "subagent",
+    "subagent_wait",
+    "todo",
+    "write"
+  ]
+}

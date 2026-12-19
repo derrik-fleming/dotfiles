@@ -1,0 +1,55 @@
+# Run before interactive conf.d snippets so tools are discoverable on a fresh login.
+test -n "$XDG_CONFIG_HOME"; or set -gx XDG_CONFIG_HOME "$HOME/.config"
+test -n "$XDG_DATA_HOME"; or set -gx XDG_DATA_HOME "$HOME/.local/share"
+test -n "$XDG_CACHE_HOME"; or set -gx XDG_CACHE_HOME "$HOME/.cache"
+
+fish_add_path --path --move "$HOME/.cargo/bin" "$HOME/.pub-cache/bin" \
+    "$XDG_DATA_HOME/bob/nvim-bin" "$XDG_DATA_HOME/nvim/mason/bin" "$HOME/fvm/default/bin"
+set -l brew_bin (command -s brew)
+if not set -q brew_bin[1]
+    for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
+        if test -x "$candidate"
+            set brew_bin "$candidate"
+            break
+        end
+    end
+end
+if set -q brew_bin[1]
+    "$brew_bin" shellenv fish | source
+end
+fish_add_path --path --move "$HOME/.local/bin"
+
+if test -z "$ANDROID_HOME"
+    for sdk in /opt/homebrew/share/android-commandlinetools "$HOME/Library/Android/sdk"
+        if test -d "$sdk"
+            set -gx ANDROID_HOME "$sdk"
+            break
+        end
+    end
+end
+if test -n "$ANDROID_HOME"
+    fish_add_path --path --move "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools"
+end
+set -gx ANDROID_AVD_HOME "$XDG_CONFIG_HOME/.android/avd"
+
+{{- if and (eq (dig "profile" "server" .) "workstation") (eq .chezmoi.os "darwin") }}
+set -gx SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+set -gx OLLAMA_HOST 127.0.0.1:11434
+set -gx OLLAMA_KEEP_ALIVE 3600
+set -gx OLLAMA_NUM_PARALLEL 2
+set -gx OLLAMA_MAX_LOADED_MODELS 2
+set -gx OLLAMA_NUM_GPU 999
+set -gx OLLAMA_FLASH_ATTENTION 1
+set -gx OLLAMA_KV_CACHE_TYPE q8_0
+set -gx OLLAMA_MAX_QUEUE 512
+set -gx OLLAMA_CONTEXT_LENGTH 32768
+set -gx MCPPROXY_DATA_DIR "$XDG_CONFIG_HOME/mcpproxy"
+{{- end }}
+
+set -gx OMO_SEND_ANONYMOUS_TELEMETRY 0
+set -gx OMO_DISABLE_POSTHOG 1
+set -gx OPENAI_BASE_URL http://127.0.0.1:8787/v1
+set -gx LITELLM_LOCAL_MODEL_COST_MAP true
+set -gx TF_BUILD True
+set -gx AZURE_OPENAI_BASE_URL https://ussc-dev-as-foundry.openai.azure.com/openai/v1
+set -gx CONTEXT7_API_KEY '{{ onepasswordRead "op://Work/context7/key" | replace "\\" "\\\\" | replace "'" "\\'" }}'

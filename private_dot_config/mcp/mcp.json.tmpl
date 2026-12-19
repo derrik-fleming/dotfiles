@@ -15,24 +15,17 @@
       "args": ["mcp-server-git"]
     },
     "context7": {
-      "url": "https://mcp.context7.com/mcp"
+      "url": "https://mcp.context7.com/mcp"{{- if eq (dig "profile" "server" .) "workstation" }},
+      "headers": {
+        "CONTEXT7_API_KEY": "{{ onepasswordRead "op://Work/context7/key" }}"
+      }{{- end }}
     },
-{{- if eq (dig "profile" "server" .) "workstation" }}
-    "kagi": {
-      "command": "{{ .chezmoi.homeDir }}/.config/mcp/kagi/kagi-search-mcp",
-      "args": []
-    },
-{{- end }}
     "cavemem": {
       "command": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/node/24.11.1/bin/node",
       "args": [
         "{{ .chezmoi.homeDir }}/repos/cavemem/apps/cli/dist/index.js",
         "mcp"
       ]
-    },
-    "svelte": {
-      "command": "npx",
-      "args": ["-y", "@sveltejs/mcp"]
     },
     "headroom": {
       "command": "{{ .chezmoi.homeDir }}/repos/headroom/.venv/bin/headroom",

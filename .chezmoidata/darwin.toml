@@ -1,7 +1,8 @@
 [packages.darwin]
 taps = [
+  "abue-ammar/tinycast",
+  "android/tap",
   "dagger/tap",
-  "nikitabobko/tap",
 ]
 
 formula = [
@@ -18,9 +19,11 @@ formula = [
   "mas",
   "oven-sh/bun/bun",
   "smart-mcp-proxy/mcpproxy/mcpproxy",
+  "sazardev/shiki/shiki",
   "sshpass",
   "sst/tap/opencode",
   "swiftformat",
+  "terminal-notifier",
   "swiftlint",
   "xcode-build-server",
   "xcbeautify",
@@ -30,22 +33,28 @@ formula = [
 casks = [
   "1password",
   "1password-cli",
+  "android-cli",
   "android-commandlinetools",
   "android-ndk",
   "android-platform-tools",
   "android-studio",
   "bazecor",
   "brave-browser",
+  "darkmodebuddy",
   "ghostty",
   "git-credential-manager",
+  "hammerspoon",
   "homerow",
   "keepassxc",
-  "nikitabobko/tap/aerospace",
   "orbstack",
-  "raycast",
+  "abue-ammar/tinycast/tinycast",
   "vscodium",
   "vysor",
   "zen",
+]
+
+arm64Casks = [
+  "anomaly-spaceman",
 ]
 
 fonts = [

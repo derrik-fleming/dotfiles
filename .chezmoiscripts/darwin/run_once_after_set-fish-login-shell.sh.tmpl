@@ -1,0 +1,18 @@
+{{- if and (eq .chezmoi.os "darwin") (eq (dig "profile" "server" .) "workstation") -}}
+#!/bin/sh
+set -eu
+
+# Use the stable Homebrew symlink, not a version-specific Cellar path.
+fish_path="$(brew --prefix)/bin/fish"
+if [ ! -x "$fish_path" ]; then
+    echo "Install fish with Homebrew before changing the login shell." >&2
+    exit 1
+fi
+if ! grep -Fxq "$fish_path" /etc/shells; then
+    printf '%s\n' "$fish_path" | sudo tee -a /etc/shells >/dev/null
+fi
+current=$(dscl . -read "/Users/$(id -un)" UserShell)
+if [ "$current" != "UserShell: $fish_path" ]; then
+    chsh -s "$fish_path"
+fi
+{{ end -}}

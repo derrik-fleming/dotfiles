@@ -7,6 +7,7 @@ export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export ZSH="$HOME/.oh-my-zsh"
 
 path=(
+  "$HOME/.cargo/bin"
   "$HOME/.local/bin"
   "$HOME/.pub-cache/bin"
   "$XDG_DATA_HOME/bob/nvim-bin"
@@ -19,6 +20,8 @@ path=(
 if (( $+commands[brew] )); then
   eval "$(brew shellenv)"
 fi
+# Keep appearance-aware launchers ahead of Homebrew binaries.
+path=("$HOME/.local/bin" $path)
 
 plugins=(1password aws brew docker flutter gh git gitignore node yarn)
 if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
@@ -32,21 +35,13 @@ HISTFILE="$HOME/.zsh_history"
 setopt HIST_FCNTL_LOCK HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
 unsetopt APPEND_HISTORY HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS HIST_FIND_NO_DUPS EXTENDED_HISTORY
 
-function yy() {
-  local tmp cwd
-  tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return
-  yazi "$@" --cwd-file="$tmp"
-  if cwd="$(<"$tmp")" && [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
-    builtin cd -- "$cwd"
-  fi
-  rm -f -- "$tmp"
-}
-
 (( $+commands[fzf] && $+options[zle] )) && source <(fzf --zsh)
-[[ "$TERM" != dumb && $+commands[starship] -eq 1 ]] && eval "$(starship init zsh)"
+if [[ "$TERM" != dumb && $+commands[starship] -eq 1 ]]; then
+  source "$XDG_CONFIG_HOME/zsh/starship-appearance.zsh"
+  eval "$(starship init zsh)"
+fi
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
 (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
-(( $+commands[atuin] && $+options[zle] )) && eval "$(atuin init zsh)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
 if [[ -n "${GHOSTTY_RESOURCES_DIR:-}" && -r "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration" ]]; then
@@ -81,9 +76,21 @@ export OLLAMA_CONTEXT_LENGTH=32768
 export MCPPROXY_DATA_DIR="$XDG_CONFIG_HOME/mcpproxy"
 {{- end }}
 
+if [[ -z "$ANDROID_HOME" ]]; then
+  if [[ -d /opt/homebrew/share/android-commandlinetools ]]; then
+    export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+  elif [[ -d "$HOME/Library/Android/sdk" ]]; then
+    export ANDROID_HOME="$HOME/Library/Android/sdk"
+  fi
+fi
+if [[ -n "$ANDROID_HOME" ]]; then
+  path=("$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" $path)
+fi
 export ANDROID_AVD_HOME="$XDG_CONFIG_HOME/.android/avd"
 export OMO_SEND_ANONYMOUS_TELEMETRY=0
 export OMO_DISABLE_POSTHOG=1
 export OPENAI_BASE_URL=http://127.0.0.1:8787/v1
 export LITELLM_LOCAL_MODEL_COST_MAP=true
-export TF_BUILD=true
+export TF_BUILD=True
+export AZURE_OPENAI_BASE_URL=https://ussc-dev-as-foundry.openai.azure.com/openai/v1
+export CONTEXT7_API_KEY='{{ onepasswordRead "op://Work/context7/key" }}'

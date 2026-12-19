@@ -1,0 +1,163 @@
+version = 1
+
+[settings]
+layout = "dwindle"
+mouse_follows_focus = "display"
+trackpad_swipe = false
+workspace_order = [1, 2, 3, 4, 5, "B", "P", "S", "T", "Z"]
+
+[settings.gaps]
+inner = 10
+outer = 10
+
+[labs]
+focus_border = true
+
+# Spaceman takes one exact name (or UUID) per workspace and falls back to main.
+# Use the non-Samsung display at the current desk for the numbered workspaces.
+[[workspaces]]
+workspace = 1
+monitor = "Built-in Retina Display"
+
+[[workspaces]]
+workspace = 2
+monitor = "Built-in Retina Display"
+
+[[workspaces]]
+workspace = 3
+monitor = "Built-in Retina Display"
+
+[[workspaces]]
+workspace = 4
+monitor = "Built-in Retina Display"
+
+[[workspaces]]
+workspace = 5
+monitor = "Built-in Retina Display"
+
+[[workspaces]]
+workspace = "B"
+monitor = "S34J55x"
+
+[[workspaces]]
+workspace = "P"
+monitor = "S34J55x"
+
+[[workspaces]]
+workspace = "S"
+monitor = "S34J55x"
+
+[[workspaces]]
+workspace = "T"
+monitor = "S34J55x"
+
+[[workspaces]]
+workspace = "Z"
+monitor = "S34J55x"
+
+[shortcuts]
+defaults = false
+
+[shortcuts.bindings]
+"alt+1" = "switch 1"
+"alt+2" = "switch 2"
+"alt+3" = "switch 3"
+"alt+4" = "switch 4"
+"alt+5" = "switch 5"
+"alt+b" = "switch B"
+"alt+p" = "switch P"
+"alt+s" = "switch S"
+"alt+t" = "switch T"
+"alt+z" = "switch Z"
+"alt+shift+1" = "move 1"
+"alt+shift+2" = "move 2"
+"alt+shift+3" = "move 3"
+"alt+shift+4" = "move 4"
+"alt+shift+5" = "move 5"
+"alt+shift+b" = "move B"
+"alt+shift+p" = "move P"
+"alt+shift+s" = "move S"
+"alt+shift+t" = "move T"
+"alt+shift+z" = "move Z"
+
+"alt+e" = "focus up"
+"alt+i" = "focus right"
+"alt+m" = "focus left"
+"alt+n" = "focus down"
+"alt+shift+e" = "move-direction up"
+"alt+shift+i" = "move-direction right"
+"alt+shift+m" = "move-direction left"
+"alt+shift+n" = "move-direction down"
+"alt+shift+left" = "switch prev"
+"alt+shift+right" = "switch next"
+"alt+tab" = "back-and-forth"
+"alt+shift+tab" = "move-workspace next"
+
+"alt+/" = "layout"
+"alt+," = "fullscreen"
+"alt+shift+=" = "resize grow"
+"alt+shift+-" = "resize shrink"
+"alt+shift+space" = "float"
+
+# Standalone Android Emulator windows have no macOS bundle ID.
+[[rules]]
+title_contains = "Android Emulator - "
+action = "tile"
+
+# Rules are first-match; keep the Device Hub exception above the CarPlay rule.
+[[rules]]
+bundle_id = "com.apple.iphonesimulator"
+action = "tile"
+
+[[rules]]
+bundle_id = "com.apple.dt.Devices"
+action = "route"
+workspace = "T"
+windows = "all"
+
+[[rules]]
+title_contains = "CarPlay"
+action = "tile"
+
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = "T"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = "T"
+windows = "all"
+
+[[rules]]
+bundle_id = "app.zen-browser.zen"
+action = "route"
+workspace = "B"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = "S"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.1password.1password"
+title_contains = "— 1Password"
+action = "route"
+workspace = "P"
+windows = "all"
+
+[[rules]]
+bundle_id = "dev.zed.Zed"
+action = "route"
+workspace = "Z"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.ScreenContinuity"
+action = "route"
+workspace = "T"
+windows = "all"

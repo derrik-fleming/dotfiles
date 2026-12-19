@@ -1,18 +1,69 @@
 {
-  "lastChangelogVersion": "0.84.1",
-  "theme": "rose-pine",
+  "lastChangelogVersion": "1.5.2",
+  "defaultProvider": "github-copilot",
+  "defaultModel": "gpt-6.2-sol",
+  "defaultTools": ["+codemode"],
+  "theme": "rose-pine-dawn-contrast/rose-pine",
+  "themes": ["~/.config/pi/themes/rose-pine-dawn-contrast.json"],
+  "tuiMode": "fullscreen",
+  "quietStartup": true,
+  "outputPad": 0,
+  "markdown": {
+    "codeBlockIndent": ""
+  },
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 80000,
+    "keepRecentTokens": 20000
+  },
   "packages": [
     "npm:@narumitw/pi-lsp",
-    "npm:pi-mcp-adapter",
-    "npm:@gotgenes/pi-permission-system",
     "npm:@zenobius/pi-rose-pine",
-    "npm:pi-zentui",
     "npm:@narumitw/pi-plan-mode",
     "npm:@firstpick/pi-extension-tools",
-    "npm:pi-subagents",
+    {
+      "source": "npm:pi-subagents",
+      "extensions": ["-index.ts"]
+    },
     "npm:@juicesharp/rpiv-todo",
-    "../../.config/pi/extensions/pi-skill-toggle"
+    "~/repos/rpiv-mono/packages/rpiv-ask-user-question",
+    "../../.config/pi/extensions/pi-skill-toggle",
+    "npm:pi-extmgr",
+    "npm:pi-rtk-optimizer",
+    "npm:@upstash/context7-pi",
+    "npm:pi-zentui"
   ],
-  "defaultProvider": "headroom",
-  "defaultModel": "gpt-5.6-luna"
+  "subagents": {
+    "defaultModel": "github-copilot/gpt-6.1-sol",
+    "defaultThinking": "medium",
+    "agentOverrides": {
+      "scout": {
+        "model": "github-copilot/gpt-6.1-luna"
+      },
+      "reviewer": {
+        "model": "github-copilot/gpt-6.1-sol"
+      },
+      "librarian": {
+        "model": "spark/research-lab-local"
+      },
+      "delegate": {
+        "model": "github-copilot/gpt-6.1-luna"
+      },
+      "worker": {
+        "model": "github-copilot/gpt-6.1-terra"
+      },
+      "researcher": {
+        "model": "spark/research-lab-local"
+      },
+      "security-reviewer": {
+        "model": "github-copilot/gpt-6.1-terra"
+      },
+      "oracle": {
+        "model": "github-copilot/claude-sonnet-5.5"
+      }
+    }
+  },
+  "deviceId": "38eaccf4-9cff-4c3d-aadc-50c7aeff7ed1",
+  "hideThinkingBlock": false
 }
+

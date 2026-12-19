@@ -1,5 +1,5 @@
 #!/bin/bash
-{{- if and (eq (dig "profile" "server" .) "workstation") (eq .chezmoi.os "darwin") }}
+{{ if and (eq (dig "profile" "server" .) "workstation") (eq .chezmoi.os "darwin") }}
 
 # Kanata Service Setup Script
 # Based on real-world working setup instructions

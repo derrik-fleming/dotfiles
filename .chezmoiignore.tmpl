@@ -3,6 +3,10 @@
 {{- $profile := dig "profile" "server" . -}}
 **/.DS_Store
 
+{{- if ne (dig "context" "personal" .) "work" }}
+.config/git/ignore
+{{- end }}
+
 {{- if ne $profile "workstation" }}
 # Do not put secrets or local hardware/background services on hosts that are
 # not explicitly trusted workstations.
@@ -13,9 +17,27 @@ Library/LaunchDaemons/com.derrik.fleming.kanata.plist
 .chezmoiscripts/darwin/run_once_after_setup-kanata-service.sh.tmpl
 {{- end }}
 
+# Keep the AeroSpace sources for rollback without applying them.
+.config/aerospace
+.config/aerospace/**
+Library/LaunchAgents/local.aerospace-border.plist
+.chezmoiscripts/darwin/load-aerospace-border.sh
+
+{{- if or (ne .chezmoi.os "darwin") (ne .chezmoi.arch "arm64") }}
+Library/Application Support/Spaceman
+Library/Application Support/Spaceman/**
+{{- end }}
+
+{{- if or (ne .chezmoi.os "darwin") (ne $profile "workstation") }}
+Pictures/Wallpapers/Point.heic
+.chezmoiscripts/darwin/configure-point-wallpaper.sh
+{{- end }}
+
 {{- if ne .chezmoi.os "darwin" }}
 .config/1Password
-.config/aerospace
+.local/bin/appearance
+.hammerspoon
+.hammerspoon/**
 .config/homebrew
 Library/**
 .chezmoiscripts/darwin/**

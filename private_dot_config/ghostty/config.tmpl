@@ -1,4 +1,3 @@
-cursor-color = #ea9a97
 font-family = Monaspace Neon
 font-family = Symbols Nerd Font Mono
 font-feature = calt
@@ -13,14 +12,11 @@ font-feature = ss07
 font-feature = ss08
 font-feature = ss09
 font-size = 15
+# Allow Herdr to deliver desktop notifications through Ghostty.
+desktop-notifications = true
 {{- if eq .chezmoi.os "darwin" }}
 macos-option-as-alt = true
 {{- end }}
-palette = 2=#3e8fb0
-palette = 10=#3e8fb0
-palette = 4=#9ccfd8
-palette = 12=#9ccfd8
-selection-background = #44415a
-theme = Rose Pine Moon
+theme = light:Rose Pine Dawn,dark:Rose Pine Moon
 window-padding-x = 8
 keybind = shift+enter=text:\n

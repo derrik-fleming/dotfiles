@@ -1,5 +1,6 @@
 {{- $common := .packages.common.debian | sortAlpha | uniq -}}
 {{- $packages := concat $common .packages.debian.apt | sortAlpha | uniq -}}
+{{- $cargoPackages := .packages.debian.cargo | sortAlpha | uniq -}}
 #!/usr/bin/env bash
 # Install the Debian package set declared in .chezmoidata/{common,debian}.toml.
 set -euo pipefail
@@ -11,6 +12,12 @@ fi
 
 sudo apt-get update
 sudo apt-get install --yes {{ $packages | join " " }}
+
+# Debian does not package Shiki. Install its official crates.io package with
+# Cargo, which places the `shiki` binary in ~/.cargo/bin.
+{{- range $cargoPackages }}
+cargo install --locked {{ . }}
+{{- end }}
 
 cat <<'EOF_OPTIONAL'
 Optional packages are declared in .chezmoidata/debian.toml. Install them from

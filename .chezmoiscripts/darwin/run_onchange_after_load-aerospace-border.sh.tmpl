@@ -1,0 +1,10 @@
+#!/bin/sh
+{{- if and (eq .chezmoi.os "darwin") (eq (dig "profile" "server" .) "workstation") }}
+set -eu
+# {{ include "private_dot_config/aerospace/executable_watch-border.sh.tmpl" | sha256sum }}
+# {{ include "private_dot_config/nvim/scripts/appearance.js" | sha256sum }}
+# {{ include "private_Library/LaunchAgents/local.aerospace-border.plist.tmpl" | sha256sum }}
+domain="gui/$(id -u)"
+launchctl bootout "$domain/local.aerospace-border" 2>/dev/null || true
+launchctl bootstrap "$domain" "$HOME/Library/LaunchAgents/local.aerospace-border.plist"
+{{- end }}

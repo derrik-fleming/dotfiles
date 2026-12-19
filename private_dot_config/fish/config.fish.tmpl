@@ -1,0 +1,41 @@
+status is-interactive; or return
+
+if test "$TERM" != dumb; and type -q starship
+{{- if eq .chezmoi.os "darwin" }}
+    function _starship_system_appearance --on-event fish_prompt
+        set -l dark "$XDG_CONFIG_HOME/starship.toml"
+        set -l light "$XDG_CONFIG_HOME/starship-dawn.toml"
+        if test -n "$STARSHIP_CONFIG"; and not contains -- "$STARSHIP_CONFIG" "$dark" "$light"
+            return
+        end
+        if defaults read -g AppleInterfaceStyle 2>/dev/null | string match -q Dark
+            set -gx STARSHIP_CONFIG "$dark"
+        else
+            set -gx STARSHIP_CONFIG "$light"
+        end
+    end
+    _starship_system_appearance
+{{- end }}
+    starship init fish | source
+end
+
+type -q mise; and mise activate fish | source
+type -q direnv; and direnv hook fish | source
+type -q zoxide; and zoxide init fish --cmd cd | source
+# Ghostty loads its fish integration automatically via vendor_conf.d.
+
+type -q bat; and alias cat bat
+if type -q lsd
+    alias ls lsd
+    alias la 'lsd -A'
+    alias ll 'lsd -l'
+    alias lla 'lsd -lA'
+    alias llt 'lsd -l --tree'
+    alias lt 'lsd --tree'
+end
+alias d 'fvm dart'
+alias f 'fvm flutter'
+alias j just
+alias ld lazydocker
+alias vim nvim
+alias zj zellij

@@ -48,6 +48,15 @@ format = "[](fg:overlay)[$symbol$version]($style)[](fg:overlay) "
 style = "bg:overlay fg:pine"
 symbol = "󰎙 "
 
+[palettes.rose-pine-dawn]
+foam = "#56949f"
+gold = "#ea9d34"
+iris = "#907aa9"
+love = "#b4637a"
+overlay = "#dfdad9"
+pine = "#286983"
+rose = "#d7827e"
+
 [palettes.rose-pine-moon]
 foam = "#9ccfd8"
 gold = "#f6c177"

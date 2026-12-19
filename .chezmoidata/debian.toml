@@ -3,6 +3,7 @@
 apt = [
   "build-essential",
   "ca-certificates",
+  "cargo",
   "curl",
   "golang-go",
   "nodejs",
@@ -15,13 +16,17 @@ apt = [
 
 # Install these separately when the required version is not in the configured
 # Debian release or repository. They are not installed by the bootstrap script.
+# Shiki has no Debian package. Install its published crates.io package with the
+# Cargo package manager after the APT bootstrap completes.
+cargo = [
+  "shiki-cli",
+]
+
 optional = [
-  "atuin",
   "docker",
   "lazygit",
   "mise",
   "starship",
-  "yazi",
   "zellij",
   "zoxide",
 ]

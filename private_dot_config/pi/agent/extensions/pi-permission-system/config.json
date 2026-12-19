@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json",
+  "permissionReviewLog": true,
+  "permission": {
+    "external_directory": {
+      "*": "deny",
+      "/Users/derrik.fleming/.pi/agent/pi-plan-mode/drafts": "allow",
+      "/Users/derrik.fleming/.pi/agent/pi-plan-mode/drafts/*": "allow"
+    },
+    "external_directory_read": {
+      "~/.config/pi": "allow",
+      "~/.config/pi/*": "allow",
+      "~/.pi": "allow",
+      "~/.pi/*": "allow",
+      "~/.agents/skills": "allow",
+      "~/.agents/skills/*": "allow",
+      "/var/folders/mf": "allow",
+      "/var/folders/mf/*": "allow"
+    },
+    "*": "allow",
+    "path": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow"
+    },
+    "eval": "deny",
+    "bash": {
+      "*": "ask",
+      "git *": "ask",
+      "git status": "allow",
+      "git diff": "allow",
+      "git log*": "allow",
+      "git commit*": "deny",
+      "git push*": "deny"
+    }
+  }
+}

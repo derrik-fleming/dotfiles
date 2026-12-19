@@ -22,4 +22,5 @@ aur = [
   "bob-bin",
   "lazydocker-bin",
   "opencode-bin",
+  "shiki-bin",
 ]

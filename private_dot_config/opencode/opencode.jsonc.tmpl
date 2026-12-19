@@ -3,7 +3,7 @@
   "autoupdate": false,
   "autoshare": false,
   "share": "disabled",
-  "enabled_providers": [ "github-copilot", "ollama", "amazon-bedrock", "headroom" ],
+  "enabled_providers": [ "github-copilot", "ollama", "amazon-bedrock", "headroom", "spark" ],
   "experimental": {
     "openTelemetry": false
   },
@@ -83,6 +83,27 @@
         },
         "gpt-5.6-terra": {
           "name": "GPT-5.6 terra"
+        }
+      }
+    },
+    "spark": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Spark",
+      "options": {
+        "baseURL": "http://10.49.51.134:4000/v1",
+        "apiKey": "{{ onepasswordRead "op://Work/research-lab-spark/key" }}"
+      },
+      "models": {
+        "ds-v4-flash-512k": {
+          "name": "DS v4 Flash 512k",
+          "limit": {
+            "context": 512000,
+            "output": 384000
+          },
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
         }
       }
     },
